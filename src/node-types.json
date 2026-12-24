@@ -1221,6 +1221,11 @@
     "fields": {}
   },
   {
+    "type": "flow_text_quoted",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "flow_vertex",
     "named": true,
     "fields": {},
@@ -1943,11 +1948,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "mmap_text",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "note_content",
@@ -3115,10 +3115,6 @@
     "named": false
   },
   {
-    "type": "flow_text_quoted",
-    "named": true
-  },
-  {
     "type": "flowchart",
     "named": false
   },
@@ -3129,6 +3125,10 @@
   {
     "type": "gantt_task_data",
     "named": true
+  },
+  {
+    "type": "graph",
+    "named": false
   },
   {
     "type": "hide empty description",
@@ -3167,6 +3167,10 @@
     "named": true
   },
   {
+    "type": "mmap_text",
+    "named": true
+  },
+  {
     "type": "note ",
     "named": false
   },
@@ -3188,6 +3192,10 @@
   },
   {
     "type": "packet",
+    "named": false
+  },
+  {
+    "type": "packet-beta",
     "named": false
   },
   {

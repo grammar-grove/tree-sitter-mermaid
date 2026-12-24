@@ -1,21 +1,37 @@
 # tree-sitter-mermaid
 
-[Mermaid.js](https://mermaid-js.github.io/mermaid/#/) grammar for [tree-sitter](https://tree-sitter.github.io/tree-sitter/).
+[![CI](https://github.com/grammar-grove/tree-sitter-mermaid/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-mermaid/actions/workflows/ci.yml)
 
-## Supported Syntax
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Mermaid, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-There may be unsupported grammars for some types, even if they are marked as completed.
+## Origin
 
-- [x] Class
-- [x] Er
-- [x] Flowchart
-- [x] Gantt
-- [x] Pie
-- [x] Sequence
-- [x] State
-- [x] Mindmap
-- [x] Packet
-- [ ] Requirement
-- [ ] User-Journey
-- [ ] Git
-- [ ] Info
+Forked from [monaqa/tree-sitter-mermaid](https://github.com/monaqa/tree-sitter-mermaid). Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
+
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained. Several test inputs in `test/corpus/` come from the
+[Mermaid](https://github.com/mermaid-js/mermaid) documentation (MIT, Knut Sveidqvist).

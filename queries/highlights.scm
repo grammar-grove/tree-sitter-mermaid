@@ -7,6 +7,7 @@
  "gantt"
  "pie"
  "flowchart"
+ "graph"
  "erdiagram"
 
  "participant"
@@ -52,6 +53,7 @@
  "subgraph"
 
  "packet"
+ "packet-beta"
 
  ] @keyword
 

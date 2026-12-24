@@ -2971,20 +2971,41 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC",
-              "value": 1,
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "[fF][lL][oO][wW][cC][hH][aA][rR][tT]"
-              }
+                "type": "TOKEN",
+                "content": {
+                  "type": "PREC",
+                  "value": 1,
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[fF][lL][oO][wW][cC][hH][aA][rR][tT]"
+                  }
+                }
+              },
+              "named": false,
+              "value": "flowchart"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PREC",
+                  "value": 1,
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[gG][rR][aA][pP][hH]"
+                  }
+                }
+              },
+              "named": false,
+              "value": "graph"
             }
-          },
-          "named": false,
-          "value": "flowchart"
+          ]
         },
         {
           "type": "CHOICE",
@@ -3004,7 +3025,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_newline"
+              "name": "_flow_stmt_end"
             },
             {
               "type": "BLANK"
@@ -3024,17 +3045,8 @@
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_newline"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": ";"
-                      }
-                    ]
+                    "type": "SYMBOL",
+                    "name": "_flow_stmt_end"
                   },
                   {
                     "type": "SYMBOL",
@@ -3049,17 +3061,8 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_newline"
-                },
-                {
-                  "type": "STRING",
-                  "value": ";"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_flow_stmt_end"
             },
             {
               "type": "BLANK"
@@ -3254,7 +3257,7 @@
     },
     "flow_vertex_id": {
       "type": "SYMBOL",
-      "name": "_alpha_num_token"
+      "name": "_flow_id"
     },
     "flow_vertex": {
       "type": "SEQ",
@@ -3701,26 +3704,47 @@
             "name": "_flow_stmt"
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_newline"
-              },
-              {
-                "type": "STRING",
-                "value": ";"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_flow_stmt_end"
           }
         ]
       }
+    },
+    "_flow_stmt_end": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_newline"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ";"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_newline"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "flow_vertex_text": {
       "type": "REPEAT1",
       "content": {
         "type": "SYMBOL",
-        "name": "_alpha_num_token"
+        "name": "_flow_id"
       }
     },
     "diagram_er": {
@@ -4175,17 +4199,8 @@
       }
     },
     "mmap_text": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "[^\"][^`]"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_mindmap_text"
-        }
-      ]
+      "type": "PATTERN",
+      "value": "[^\"(){}\\[\\]\\n\\r][^(){}\\[\\]\\n\\r]*"
     },
     "mmap_node_content": {
       "type": "CHOICE",
@@ -4336,20 +4351,41 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC",
-              "value": 1,
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
               "content": {
-                "type": "PATTERN",
-                "value": "[pP][aA][cC][kK][eE][tT]"
-              }
+                "type": "TOKEN",
+                "content": {
+                  "type": "PREC",
+                  "value": 1,
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[pP][aA][cC][kK][eE][tT]"
+                  }
+                }
+              },
+              "named": false,
+              "value": "packet"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PREC",
+                  "value": 1,
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[pP][aA][cC][kK][eE][tT][--][bB][eE][tT][aA]"
+                  }
+                }
+              },
+              "named": false,
+              "value": "packet-beta"
             }
-          },
-          "named": false,
-          "value": "packet"
+          ]
         },
         {
           "type": "REPEAT",
@@ -4457,11 +4493,11 @@
     },
     "_whitespace": {
       "type": "PATTERN",
-      "value": "[ \\t]+"
+      "value": "[ \\t\\r]+"
     },
     "_newline": {
       "type": "PATTERN",
-      "value": "(\\n)+"
+      "value": "\\n([ \\t\\r]*\\n)*"
     },
     "comment": {
       "type": "PATTERN",
@@ -4630,6 +4666,10 @@
     "_alpha_num_token": {
       "type": "PATTERN",
       "value": "[a-zA-Z0-9_~!?]+"
+    },
+    "_flow_id": {
+      "type": "PATTERN",
+      "value": "[a-zA-Z0-9_~!?]+(-[a-zA-Z0-9_~!?]+)*"
     },
     "_bquote_string": {
       "type": "PATTERN",
@@ -5121,7 +5161,7 @@
     },
     "flow_text_quoted": {
       "type": "PATTERN",
-      "value": "\"[^\"\\n]*\""
+      "value": "\"[^\"]*\""
     },
     "flow_link_arrow": {
       "type": "CHOICE",

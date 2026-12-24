@@ -143,3 +143,26 @@ mindmap
           (mmap_text)))
       (mmap_icon)
       (mmap_class))))
+
+======================
+Short shaped node text
+======================
+
+mindmap
+  root((r))
+    child[ab]
+
+---
+
+(source_file
+  (diagram_mindmap
+    (mmap_node
+      (mmap_node_id)
+      (mmap_node_circle
+        (mmap_node_content
+          (mmap_text))))
+    (mmap_node
+      (mmap_node_id)
+      (mmap_node_square
+        (mmap_node_content
+          (mmap_text))))))

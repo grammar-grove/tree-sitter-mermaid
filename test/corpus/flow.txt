@@ -187,7 +187,6 @@ flowchart LR
           (flow_vertex_inv_trapezoid
             (flow_text_literal)))))))
 
-
 ==========================
 Links
 ==========================
@@ -282,11 +281,6 @@ flowchart LR
     (flow_stmt_vertice
       (flow_node
         (flow_vertex
-          (flow_vertex_id
-            (MISSING _alpha_num_token)))))
-    (flow_stmt_vertice
-      (flow_node
-        (flow_vertex
           (flow_vertex_id)))
       (flow_link_middletext
         (flow_link_arrow_start)
@@ -333,7 +327,6 @@ flowchart LR
       (flow_node
         (flow_vertex
           (flow_vertex_id))))))
-
 
 ==========================
 Arrow types
@@ -646,6 +639,75 @@ flowchart LR
       (flow_node
         (flow_vertex
           (flow_vertex_id))))
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)))
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id))))))
+
+=============================
+Hyphenated node ids and links
+=============================
+
+flowchart LR
+  my-node --> other-node-.->c-d
+
+---
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_lr)
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)))
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)))
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id))))))
+
+==========================
+Quoted text over two lines
+==========================
+
+flowchart LR
+  a["line one
+line two"]
+
+---
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_lr)
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)
+          (flow_vertex_square
+            (flow_text_quoted)))))))
+
+============
+Graph header
+============
+
+graph TD
+  start --> stop
+
+---
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_tb)
     (flow_stmt_vertice
       (flow_node
         (flow_vertex

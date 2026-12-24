@@ -4,14 +4,12 @@
     {
       "name": "mermaid",
       "camelcase": "Mermaid",
-      "title": "Mermaid.js grammar for tree-sitter",
       "scope": "source.mermaid",
-      "file-types": [
-        "mmd"
-      ],
+      "file-types": ["mmd", "mermaid"],
       "highlights": "queries/highlights.scm",
       "injection-regex": "^mermaid$",
-      "class-name": "TreeSitterMermaid"
+      "path": ".",
+      "injections": "queries/injections.scm"
     }
   ],
   "metadata": {
@@ -26,18 +24,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/monaqa/tree-sitter-mermaid",
-      "funding": ""
+      "repository": "https://github.com/grammar-grove/tree-sitter-mermaid"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "java": false,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }

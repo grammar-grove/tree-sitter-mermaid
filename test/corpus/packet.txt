@@ -43,3 +43,22 @@ packet
       (packet_field_bits)
       (packet_field_label)))
   (comment))
+
+==================
+Packet beta header
+==================
+
+packet-beta
+0-15: "Source Port"
+16-31: "Destination Port"
+
+---
+
+(source_file
+  (diagram_packet
+    (packet_field
+      (packet_field_bits)
+      (packet_field_label))
+    (packet_field
+      (packet_field_bits)
+      (packet_field_label))))
