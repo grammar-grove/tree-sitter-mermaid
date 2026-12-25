@@ -61,6 +61,10 @@
  "style"
  "linkStyle"
  "click"
+ "callback"
+ "cssClass"
+ "for"
+ (state_stmt_scale)
  "namespace"
  "note"
  "critical"
@@ -99,6 +103,7 @@
  ")"
  "{"
  "}"
+ "@{"
  ] @punctuation.bracket
 
 [
@@ -152,6 +157,8 @@
 (flowchart_direction_bt)
  ] @constant
 
+(class_stmt_direction [ "TB" "TD" "BT" "RL" "LR" ] @constant)
+
 (flow_vertex_id) @field
 
 [
@@ -163,6 +170,7 @@
 
 (flow_vertex_square        [ "[" "]" ]   @punctuation.bracket )
 (flow_vertex_circle        ["((" "))"]   @punctuation.bracket )
+(flow_vertex_double_circle ["(((" ")))"] @punctuation.bracket )
 (flow_vertex_ellipse       ["(-" "-)"]   @punctuation.bracket )
 (flow_vertex_stadium       ["([" "])"]   @punctuation.bracket )
 (flow_vertex_subroutine    ["[[" "]]"]   @punctuation.bracket )
