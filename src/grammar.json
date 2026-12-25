@@ -945,12 +945,8 @@
           "content": {
             "type": "TOKEN",
             "content": {
-              "type": "PREC",
-              "value": 1,
-              "content": {
-                "type": "PATTERN",
-                "value": "[cC][rR][eE][aA][tT][eE]"
-              }
+              "type": "PATTERN",
+              "value": "[cC][rR][eE][aA][tT][eE][ \\t]+"
             }
           },
           "named": false,
@@ -992,12 +988,8 @@
           "content": {
             "type": "TOKEN",
             "content": {
-              "type": "PREC",
-              "value": 1,
-              "content": {
-                "type": "PATTERN",
-                "value": "[dD][eE][sS][tT][rR][oO][yY]"
-              }
+              "type": "PATTERN",
+              "value": "[dD][eE][sS][tT][rR][oO][yY][ \\t]+"
             }
           },
           "named": false,
@@ -2004,36 +1996,54 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC",
-              "value": 1,
-              "content": {
-                "type": "PATTERN",
-                "value": "[cC][rR][iI][tT][iI][cC][aA][lL]"
-              }
-            }
-          },
-          "named": false,
-          "value": "critical"
-        },
-        {
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "sequence_text"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[cC][rR][iI][tT][iI][cC][aA][lL][ \\t]+"
+                    }
+                  },
+                  "named": false,
+                  "value": "critical"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "sequence_text"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_newline"
+                }
+              ]
             },
             {
-              "type": "BLANK"
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[cC][rR][iI][tT][iI][cC][aA][lL][ \\t\\r]*\\n([ \\t\\r]*\\n)*"
+                }
+              },
+              "named": false,
+              "value": "critical"
             }
           ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_newline"
         },
         {
           "type": "CHOICE",
@@ -2131,36 +2141,54 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC",
-              "value": 1,
-              "content": {
-                "type": "PATTERN",
-                "value": "[bB][rR][eE][aA][kK]"
-              }
-            }
-          },
-          "named": false,
-          "value": "break"
-        },
-        {
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "sequence_text"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[bB][rR][eE][aA][kK][ \\t]+"
+                    }
+                  },
+                  "named": false,
+                  "value": "break"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "sequence_text"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_newline"
+                }
+              ]
             },
             {
-              "type": "BLANK"
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[bB][rR][eE][aA][kK][ \\t\\r]*\\n([ \\t\\r]*\\n)*"
+                }
+              },
+              "named": false,
+              "value": "break"
             }
           ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_newline"
         },
         {
           "type": "CHOICE",
@@ -2201,36 +2229,54 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC",
-              "value": 1,
-              "content": {
-                "type": "PATTERN",
-                "value": "[bB][oO][xX]"
-              }
-            }
-          },
-          "named": false,
-          "value": "box"
-        },
-        {
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "sequence_text"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[bB][oO][xX][ \\t]+"
+                    }
+                  },
+                  "named": false,
+                  "value": "box"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "sequence_text"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_newline"
+                }
+              ]
             },
             {
-              "type": "BLANK"
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[bB][oO][xX][ \\t\\r]*\\n([ \\t\\r]*\\n)*"
+                }
+              },
+              "named": false,
+              "value": "box"
             }
           ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_newline"
         },
         {
           "type": "CHOICE",
@@ -4136,37 +4182,124 @@
       ]
     },
     "gantt_stmt_setting": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
               "type": "STRING",
               "value": "weekday"
             },
             {
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
+              },
+              "named": true,
+              "value": "gantt_setting"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
               "type": "STRING",
               "value": "weekend"
             },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": "friday|saturday"
+              },
+              "named": true,
+              "value": "gantt_setting"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
             {
               "type": "STRING",
               "value": "tickInterval"
             },
             {
-              "type": "STRING",
-              "value": "displayMode"
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": "[0-9]+[a-z]+"
+              },
+              "named": true,
+              "value": "gantt_setting"
             }
           ]
         },
         {
-          "type": "ALIAS",
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "displayMode"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "STRING",
+                "value": "compact"
+              },
+              "named": true,
+              "value": "gantt_setting"
+            }
+          ]
+        }
+      ]
+    },
+    "gantt_task_text": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "REPEAT1",
           "content": {
             "type": "SYMBOL",
-            "name": "gantt_meta_format"
-          },
-          "named": true,
-          "value": "gantt_setting"
+            "name": "_gantt_task_word"
+          }
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "weekday"
+                },
+                {
+                  "type": "STRING",
+                  "value": "weekend"
+                },
+                {
+                  "type": "STRING",
+                  "value": "tickInterval"
+                },
+                {
+                  "type": "STRING",
+                  "value": "displayMode"
+                }
+              ]
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_gantt_task_word"
+              }
+            }
+          ]
         }
       ]
     },
@@ -7106,12 +7239,9 @@
       "type": "PATTERN",
       "value": "[^\\n;]+"
     },
-    "gantt_task_text": {
-      "type": "REPEAT1",
-      "content": {
-        "type": "PATTERN",
-        "value": "[^:\\n;\\s]+"
-      }
+    "_gantt_task_word": {
+      "type": "PATTERN",
+      "value": "[^:\\n;\\s]+"
     },
     "gantt_task_data": {
       "type": "PATTERN",

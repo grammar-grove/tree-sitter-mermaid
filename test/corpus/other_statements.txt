@@ -201,3 +201,27 @@ gitGraph
     (diagram_type)
     (diagram_line)
     (diagram_line)))
+
+================================================================================
+Gantt task names starting with a setting word
+================================================================================
+gantt
+  weekday standup :1d
+  weekend work :2d
+  tickInterval study :3d
+  weekday monday
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_gantt
+    (gantt_stmt_task
+      (gantt_task_text)
+      (gantt_task_data))
+    (gantt_stmt_task
+      (gantt_task_text)
+      (gantt_task_data))
+    (gantt_stmt_task
+      (gantt_task_text)
+      (gantt_task_data))
+    (gantt_stmt_setting
+      (gantt_setting))))

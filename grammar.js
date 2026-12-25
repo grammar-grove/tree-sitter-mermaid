@@ -86,7 +86,7 @@ const tokens = {
   /// tokens in Gantt chart
   gantt_meta_format: /[^\n;]+/,
   // gantt_task_text: /[^#:\n;]+/,
-  gantt_task_text: repeat1(/[^:\n;\s]+/),
+  _gantt_task_word: /[^:\n;\s]+/,
   gantt_task_data: /[^\n;]+/,
 
   /// tokens in pie chart
@@ -311,9 +311,9 @@ module.exports = grammar({
     sequence_actor: ($) => repeat1($._sequence_actor_word),
     shape_data: ($) => seq("@{", repeat(choice($._quoted, /'[^']*'/, /[^}"']+/)), "}"),
 
-    sequence_stmt_create: ($) => seq(kwd("create"), choice($.sequence_stmt_participant, $._sequence_create_bare)),
+    sequence_stmt_create: ($) => seq(blankKwd("create"), choice($.sequence_stmt_participant, $._sequence_create_bare)),
     _sequence_create_bare: ($) => seq($.sequence_actor, $._newline),
-    sequence_stmt_destroy: ($) => seq(kwd("destroy"), $.sequence_actor, $._newline),
+    sequence_stmt_destroy: ($) => seq(blankKwd("destroy"), $.sequence_actor, $._newline),
 
     sequence_stmt_signal: ($) =>
       seq(
@@ -429,9 +429,7 @@ module.exports = grammar({
 
     sequence_stmt_critical: ($) =>
       seq(
-        kwd("critical"),
-        optional($.sequence_text),
-        $._newline,
+        choice(seq(blankKwd("critical"), optional($.sequence_text), $._newline), lineKwd("critical")),
         optional(alias($._sequence_subdocument, $.sequence_stmt_alt_branch)),
         repeat(
           seq(
@@ -445,17 +443,13 @@ module.exports = grammar({
       ),
     sequence_stmt_break: ($) =>
       seq(
-        kwd("break"),
-        optional($.sequence_text),
-        $._newline,
+        choice(seq(blankKwd("break"), optional($.sequence_text), $._newline), lineKwd("break")),
         optional(alias($._sequence_subdocument, $.sequence_stmt_break_inner)),
         kwd("end"),
       ),
     sequence_stmt_box: ($) =>
       seq(
-        kwd("box"),
-        optional($.sequence_text),
-        $._newline,
+        choice(seq(blankKwd("box"), optional($.sequence_text), $._newline), lineKwd("box")),
         optional(alias($._sequence_subdocument, $.sequence_stmt_box_inner)),
         kwd("end"),
       ),
@@ -661,8 +655,19 @@ module.exports = grammar({
         $.stmt_click,
         $._accessibility,
       ),
+    // Only a setting's own values make it one; otherwise the word starts a task name.
     gantt_stmt_setting: ($) =>
-      seq(choice("weekday", "weekend", "tickInterval", "displayMode"), alias($.gantt_meta_format, $.gantt_setting)),
+      choice(
+        seq("weekday", alias(/monday|tuesday|wednesday|thursday|friday|saturday|sunday/, $.gantt_setting)),
+        seq("weekend", alias(/friday|saturday/, $.gantt_setting)),
+        seq("tickInterval", alias(/[0-9]+[a-z]+/, $.gantt_setting)),
+        seq("displayMode", alias("compact", $.gantt_setting)),
+      ),
+    gantt_task_text: ($) =>
+      choice(
+        repeat1($._gantt_task_word),
+        seq(choice("weekday", "weekend", "tickInterval", "displayMode"), repeat($._gantt_task_word)),
+      ),
 
     gantt_stmt_dateformat: ($) => seq(kwd("dateformat"), alias($.gantt_meta_format, $.gantt_date_format)),
     gantt_stmt_inclusiveenddates: ($) => seq(kwd("inclusiveenddates"), alias($.gantt_meta_format, $.gantt_end_dates)),
@@ -918,6 +923,16 @@ module.exports = grammar({
 /// common functions
 function kwd(word) {
   return alias(reserved(caseInsensitive(word)), word);
+}
+
+// Keywords that must be followed by a blank or end their line, so that a name such as `createOrder` or
+// an actor `Box->>A` is not one.
+function blankKwd(word) {
+  return alias(token(new RegExp(`${caseInsensitive(word)}[ \\t]+`)), word);
+}
+
+function lineKwd(word) {
+  return alias(token(new RegExp(`${caseInsensitive(word)}[ \\t\\r]*\\n([ \\t\\r]*\\n)*`)), word);
 }
 
 function reserved(regex) {

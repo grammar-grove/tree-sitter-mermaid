@@ -2046,11 +2046,6 @@
     "fields": {}
   },
   {
-    "type": "gantt_setting",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "gantt_stmt_axisformat",
     "named": true,
     "fields": {},
@@ -3996,6 +3991,10 @@
   {
     "type": "gantt",
     "named": false
+  },
+  {
+    "type": "gantt_setting",
+    "named": true
   },
   {
     "type": "graph",

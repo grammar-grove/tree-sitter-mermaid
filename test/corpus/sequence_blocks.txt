@@ -79,3 +79,48 @@ sequenceDiagram
     (sequence_stmt_alt
       (sequence_text)
       (sequence_text))))
+
+================================================================================
+Sequence actors starting with a keyword
+================================================================================
+sequenceDiagram
+  createOrder->>boxOffice: x
+  breakfast->>destroyer: y
+  criticalPath-->>destroyer: z
+  Box->>break: x
+  create->>destroy: y
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_sequence
+    (sequence_stmt_signal
+      (sequence_actor)
+      (sequence_signal_type
+        (solid_arrow))
+      (sequence_actor)
+      (sequence_text))
+    (sequence_stmt_signal
+      (sequence_actor)
+      (sequence_signal_type
+        (solid_arrow))
+      (sequence_actor)
+      (sequence_text))
+    (sequence_stmt_signal
+      (sequence_actor)
+      (sequence_signal_type
+        (dotted_arrow))
+      (sequence_actor)
+      (sequence_text))
+    (sequence_stmt_signal
+      (sequence_actor)
+      (sequence_signal_type
+        (solid_arrow))
+      (sequence_actor)
+      (sequence_text))
+    (sequence_stmt_signal
+      (sequence_actor)
+      (sequence_signal_type
+        (solid_arrow))
+      (sequence_actor)
+      (sequence_text))))
