@@ -32,6 +32,10 @@
       {
         "type": "class_reltype_extension",
         "named": true
+      },
+      {
+        "type": "class_reltype_lollipop",
+        "named": true
       }
     ]
   },
@@ -39,6 +43,14 @@
     "type": "_class_stmt",
     "named": true,
     "subtypes": [
+      {
+        "type": "acc_description",
+        "named": true
+      },
+      {
+        "type": "acc_title",
+        "named": true
+      },
       {
         "type": "class_stmt_annotation",
         "named": true
@@ -48,11 +60,35 @@
         "named": true
       },
       {
+        "type": "class_stmt_direction",
+        "named": true
+      },
+      {
+        "type": "class_stmt_interaction",
+        "named": true
+      },
+      {
         "type": "class_stmt_method",
         "named": true
       },
       {
+        "type": "class_stmt_namespace",
+        "named": true
+      },
+      {
+        "type": "class_stmt_note",
+        "named": true
+      },
+      {
         "type": "class_stmt_relation",
+        "named": true
+      },
+      {
+        "type": "stmt_class_def",
+        "named": true
+      },
+      {
+        "type": "stmt_style",
         "named": true
       }
     ]
@@ -89,6 +125,10 @@
       },
       {
         "type": "er_attribute_key_type_pk",
+        "named": true
+      },
+      {
+        "type": "er_attribute_key_type_uk",
         "named": true
       }
     ]
@@ -134,6 +174,14 @@
     "named": true,
     "subtypes": [
       {
+        "type": "acc_description",
+        "named": true
+      },
+      {
+        "type": "acc_title",
+        "named": true
+      },
+      {
         "type": "er_stmt_entity",
         "named": true
       },
@@ -143,6 +191,26 @@
       },
       {
         "type": "er_stmt_entity_relation",
+        "named": true
+      },
+      {
+        "type": "er_stmt_subgraph",
+        "named": true
+      },
+      {
+        "type": "flow_stmt_direction",
+        "named": true
+      },
+      {
+        "type": "stmt_class",
+        "named": true
+      },
+      {
+        "type": "stmt_class_def",
+        "named": true
+      },
+      {
+        "type": "stmt_style",
         "named": true
       }
     ]
@@ -170,6 +238,14 @@
     "named": true,
     "subtypes": [
       {
+        "type": "acc_description",
+        "named": true
+      },
+      {
+        "type": "acc_title",
+        "named": true
+      },
+      {
         "type": "flow_stmt_direction",
         "named": true
       },
@@ -179,6 +255,26 @@
       },
       {
         "type": "flow_stmt_vertice",
+        "named": true
+      },
+      {
+        "type": "stmt_class",
+        "named": true
+      },
+      {
+        "type": "stmt_class_def",
+        "named": true
+      },
+      {
+        "type": "stmt_click",
+        "named": true
+      },
+      {
+        "type": "stmt_link_style",
+        "named": true
+      },
+      {
+        "type": "stmt_style",
         "named": true
       }
     ]
@@ -197,6 +293,10 @@
       },
       {
         "type": "flow_vertex_diamond",
+        "named": true
+      },
+      {
+        "type": "flow_vertex_double_circle",
         "named": true
       },
       {
@@ -276,6 +376,14 @@
     "named": true,
     "subtypes": [
       {
+        "type": "acc_description",
+        "named": true
+      },
+      {
+        "type": "acc_title",
+        "named": true
+      },
+      {
         "type": "gantt_stmt_axisformat",
         "named": true
       },
@@ -300,6 +408,10 @@
         "named": true
       },
       {
+        "type": "gantt_stmt_setting",
+        "named": true
+      },
+      {
         "type": "gantt_stmt_task",
         "named": true
       },
@@ -314,6 +426,10 @@
       {
         "type": "gantt_stmt_topaxis",
         "named": true
+      },
+      {
+        "type": "stmt_click",
+        "named": true
       }
     ]
   },
@@ -321,6 +437,14 @@
     "type": "_pie_stmt",
     "named": true,
     "subtypes": [
+      {
+        "type": "acc_description",
+        "named": true
+      },
+      {
+        "type": "acc_title",
+        "named": true
+      },
       {
         "type": "pie_stmt_element",
         "named": true
@@ -335,6 +459,14 @@
     "type": "_sequence_stmt",
     "named": true,
     "subtypes": [
+      {
+        "type": "acc_description",
+        "named": true
+      },
+      {
+        "type": "acc_title",
+        "named": true
+      },
       {
         "type": "sequence_stmt_activate",
         "named": true
@@ -352,7 +484,27 @@
         "named": true
       },
       {
+        "type": "sequence_stmt_box",
+        "named": true
+      },
+      {
+        "type": "sequence_stmt_break",
+        "named": true
+      },
+      {
+        "type": "sequence_stmt_create",
+        "named": true
+      },
+      {
+        "type": "sequence_stmt_critical",
+        "named": true
+      },
+      {
         "type": "sequence_stmt_deactivate",
+        "named": true
+      },
+      {
+        "type": "sequence_stmt_destroy",
         "named": true
       },
       {
@@ -432,6 +584,14 @@
         "named": true
       },
       {
+        "type": "acc_description",
+        "named": true
+      },
+      {
+        "type": "acc_title",
+        "named": true
+      },
+      {
         "type": "state_division",
         "named": true
       },
@@ -456,10 +616,65 @@
         "named": true
       },
       {
+        "type": "state_stmt_scale",
+        "named": true
+      },
+      {
         "type": "state_stmt_simple",
+        "named": true
+      },
+      {
+        "type": "stmt_class",
+        "named": true
+      },
+      {
+        "type": "stmt_class_def",
+        "named": true
+      },
+      {
+        "type": "stmt_click",
+        "named": true
+      },
+      {
+        "type": "stmt_style",
         "named": true
       }
     ]
+  },
+  {
+    "type": "acc_description",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "acc_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "acc_text",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "acc_title",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "acc_text",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "class_annotation_line",
@@ -471,6 +686,21 @@
       "types": [
         {
           "type": "annotation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_display_label",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "class_label",
           "named": true
         }
       ]
@@ -631,6 +861,10 @@
           "named": true
         },
         {
+          "type": "class_display_label",
+          "named": true
+        },
+        {
           "type": "class_method_line",
           "named": true
         },
@@ -640,6 +874,30 @@
         },
         {
           "type": "class_style_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_stmt_direction",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "class_stmt_interaction",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "class_name",
+          "named": true
+        },
+        {
+          "type": "click_action",
           "named": true
         }
       ]
@@ -659,6 +917,48 @@
         },
         {
           "type": "class_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_stmt_namespace",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "_class_stmt",
+          "named": true
+        },
+        {
+          "type": "class_display_label",
+          "named": true
+        },
+        {
+          "type": "class_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_stmt_note",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "class_name",
+          "named": true
+        },
+        {
+          "type": "note_content",
           "named": true
         }
       ]
@@ -687,9 +987,18 @@
         {
           "type": "class_relation",
           "named": true
+        },
+        {
+          "type": "class_style_name",
+          "named": true
         }
       ]
     }
+  },
+  {
+    "type": "click_action",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "diagram_class",
@@ -697,7 +1006,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "_class_stmt",
@@ -727,7 +1036,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "_flow_stmt",
@@ -756,6 +1065,11 @@
     }
   },
   {
+    "type": "diagram_line",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "diagram_mindmap",
     "named": true,
     "fields": {},
@@ -764,7 +1078,34 @@
       "required": true,
       "types": [
         {
+          "type": "acc_description",
+          "named": true
+        },
+        {
+          "type": "acc_title",
+          "named": true
+        },
+        {
           "type": "mmap_node",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "diagram_other",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "diagram_line",
+          "named": true
+        },
+        {
+          "type": "diagram_type",
           "named": true
         }
       ]
@@ -779,7 +1120,19 @@
       "required": false,
       "types": [
         {
+          "type": "acc_description",
+          "named": true
+        },
+        {
+          "type": "acc_title",
+          "named": true
+        },
+        {
           "type": "packet_field",
+          "named": true
+        },
+        {
+          "type": "packet_title",
           "named": true
         }
       ]
@@ -921,6 +1274,11 @@
     "fields": {}
   },
   {
+    "type": "er_attribute_key_type_uk",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "er_attribute_name",
     "named": true,
     "fields": {}
@@ -936,6 +1294,11 @@
     "fields": {}
   },
   {
+    "type": "er_cardinarity_only_one",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "er_cardinarity_zero_or_more",
     "named": true,
     "fields": {}
@@ -944,6 +1307,21 @@
     "type": "er_cardinarity_zero_or_one",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "er_entity_alias",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "er_alias_text",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "er_entity_name",
@@ -989,9 +1367,17 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "class_style_name",
+          "named": true
+        },
+        {
+          "type": "er_entity_alias",
+          "named": true
+        },
         {
           "type": "er_entity_name",
           "named": true
@@ -1007,6 +1393,14 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "class_style_name",
+          "named": true
+        },
+        {
+          "type": "er_entity_alias",
+          "named": true
+        },
         {
           "type": "er_entity_name",
           "named": true
@@ -1042,6 +1436,14 @@
       "required": true,
       "types": [
         {
+          "type": "class_style_name",
+          "named": true
+        },
+        {
+          "type": "er_entity_alias",
+          "named": true
+        },
+        {
           "type": "er_entity_name",
           "named": true
         },
@@ -1051,6 +1453,29 @@
         },
         {
           "type": "er_role",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "er_stmt_subgraph",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "_er_stmt",
+          "named": true
+        },
+        {
+          "type": "flow_vertex_id",
+          "named": true
+        },
+        {
+          "type": "flow_vertex_text",
           "named": true
         }
       ]
@@ -1209,6 +1634,10 @@
           "named": true
         },
         {
+          "type": "flow_link_id",
+          "named": true
+        },
+        {
           "type": "flow_node",
           "named": true
         }
@@ -1238,7 +1667,15 @@
           "named": true
         },
         {
+          "type": "class_style_name",
+          "named": true
+        },
+        {
           "type": "flow_vertex_id",
+          "named": true
+        },
+        {
+          "type": "shape_data",
           "named": true
         }
       ]
@@ -1250,7 +1687,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "flow_text_literal",
@@ -1284,6 +1721,25 @@
   },
   {
     "type": "flow_vertex_diamond",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "flow_text_literal",
+          "named": true
+        },
+        {
+          "type": "flow_text_quoted",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flow_vertex_double_circle",
     "named": true,
     "fields": {},
     "children": {
@@ -1445,7 +1901,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "flow_text_literal",
@@ -1464,7 +1920,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "flow_text_literal",
@@ -1590,6 +2046,11 @@
     "fields": {}
   },
   {
+    "type": "gantt_setting",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "gantt_stmt_axisformat",
     "named": true,
     "fields": {},
@@ -1680,6 +2141,21 @@
     }
   },
   {
+    "type": "gantt_stmt_setting",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "gantt_setting",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "gantt_stmt_task",
     "named": true,
     "fields": {},
@@ -1742,6 +2218,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "gantt_task_data",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "gantt_task_text",
@@ -1989,6 +2470,21 @@
     "fields": {}
   },
   {
+    "type": "packet_title",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "title",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "pie_label",
     "named": true,
     "fields": {}
@@ -2038,11 +2534,6 @@
     "fields": {}
   },
   {
-    "type": "sequence_alias",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "sequence_note_placement",
     "named": true,
     "fields": {},
@@ -2079,6 +2570,14 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "bidirectional_dotted_arrow",
+          "named": true
+        },
+        {
+          "type": "bidirectional_solid_arrow",
+          "named": true
+        },
         {
           "type": "dotted_arrow",
           "named": true
@@ -2154,7 +2653,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "sequence_stmt_alt_branch",
@@ -2188,7 +2687,128 @@
     "fields": {}
   },
   {
+    "type": "sequence_stmt_box",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "sequence_stmt_box_inner",
+          "named": true
+        },
+        {
+          "type": "sequence_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_stmt_box_inner",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "_sequence_stmt",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_stmt_break",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "sequence_stmt_break_inner",
+          "named": true
+        },
+        {
+          "type": "sequence_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_stmt_break_inner",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "_sequence_stmt",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_stmt_create",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_actor",
+          "named": true
+        },
+        {
+          "type": "sequence_stmt_participant",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_stmt_critical",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "sequence_stmt_alt_branch",
+          "named": true
+        },
+        {
+          "type": "sequence_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "sequence_stmt_deactivate",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_actor",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_stmt_destroy",
     "named": true,
     "fields": {},
     "children": {
@@ -2265,7 +2885,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "sequence_stmt_loop_inner",
@@ -2322,7 +2942,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "sequence_stmt_opt_inner",
@@ -2384,6 +3004,10 @@
         {
           "type": "sequence_alias",
           "named": true
+        },
+        {
+          "type": "shape_data",
+          "named": true
         }
       ]
     }
@@ -2413,7 +3037,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "sequence_stmt_rect_inner",
@@ -2493,6 +3117,11 @@
     "fields": {}
   },
   {
+    "type": "shape_data",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "solid_point",
     "named": true,
     "fields": {}
@@ -2528,6 +3157,10 @@
         },
         {
           "type": "diagram_mindmap",
+          "named": true
+        },
+        {
+          "type": "diagram_other",
           "named": true
         },
         {
@@ -2608,11 +3241,6 @@
     }
   },
   {
-    "type": "state_description",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "state_division",
     "named": true,
     "fields": {}
@@ -2637,6 +3265,10 @@
       "types": [
         {
           "type": "note_content",
+          "named": true
+        },
+        {
+          "type": "state_id",
           "named": true
         },
         {
@@ -2696,6 +3328,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "class_style_name",
+          "named": true
+        },
         {
           "type": "state_arrow",
           "named": true
@@ -2762,6 +3398,10 @@
       "required": true,
       "types": [
         {
+          "type": "class_style_name",
+          "named": true
+        },
+        {
           "type": "state_alias",
           "named": true
         },
@@ -2771,6 +3411,121 @@
         },
         {
           "type": "state_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "stmt_class",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "class_style_name",
+          "named": true
+        },
+        {
+          "type": "target_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "stmt_class_def",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "style_text",
+          "named": true
+        },
+        {
+          "type": "target_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "stmt_click",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "click_action",
+          "named": true
+        },
+        {
+          "type": "click_target",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "stmt_link_style",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "style_text",
+          "named": true
+        },
+        {
+          "type": "target_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "stmt_style",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "style_text",
+          "named": true
+        },
+        {
+          "type": "target_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "style_text",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "target_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "target",
           "named": true
         }
       ]
@@ -2802,6 +3557,10 @@
     "named": false
   },
   {
+    "type": "(((",
+    "named": false
+  },
+  {
     "type": "(-",
     "named": false
   },
@@ -2815,6 +3574,10 @@
   },
   {
     "type": "))",
+    "named": false
+  },
+  {
+    "type": ")))",
     "named": false
   },
   {
@@ -2866,6 +3629,18 @@
     "named": false
   },
   {
+    "type": "0+",
+    "named": false
+  },
+  {
+    "type": "1",
+    "named": false
+  },
+  {
+    "type": "1+",
+    "named": false
+  },
+  {
     "type": ":",
     "named": false
   },
@@ -2895,6 +3670,30 @@
   },
   {
     "type": ">>",
+    "named": false
+  },
+  {
+    "type": "@{",
+    "named": false
+  },
+  {
+    "type": "BT",
+    "named": false
+  },
+  {
+    "type": "LR",
+    "named": false
+  },
+  {
+    "type": "RL",
+    "named": false
+  },
+  {
+    "type": "TB",
+    "named": false
+  },
+  {
+    "type": "TD",
     "named": false
   },
   {
@@ -2946,6 +3745,14 @@
     "named": false
   },
   {
+    "type": "accDescr",
+    "named": false
+  },
+  {
+    "type": "accTitle",
+    "named": false
+  },
+  {
     "type": "activate",
     "named": false
   },
@@ -2982,11 +3789,31 @@
     "named": false
   },
   {
+    "type": "bidirectional_dotted_arrow",
+    "named": true
+  },
+  {
+    "type": "bidirectional_solid_arrow",
+    "named": true
+  },
+  {
+    "type": "box",
+    "named": false
+  },
+  {
     "type": "br",
     "named": false
   },
   {
+    "type": "break",
+    "named": false
+  },
+  {
     "type": "bt",
+    "named": false
+  },
+  {
+    "type": "callback",
     "named": false
   },
   {
@@ -2995,6 +3822,10 @@
   },
   {
     "type": "class",
+    "named": false
+  },
+  {
+    "type": "classDef",
     "named": false
   },
   {
@@ -3018,6 +3849,10 @@
     "named": true
   },
   {
+    "type": "class_reltype_lollipop",
+    "named": true
+  },
+  {
     "type": "class_style_name",
     "named": true
   },
@@ -3038,6 +3873,14 @@
     "named": true
   },
   {
+    "type": "click",
+    "named": false
+  },
+  {
+    "type": "click_target",
+    "named": true
+  },
+  {
     "type": "comment",
     "named": true,
     "extra": true
@@ -3045,6 +3888,18 @@
   {
     "type": "config",
     "named": true
+  },
+  {
+    "type": "create",
+    "named": false
+  },
+  {
+    "type": "critical",
+    "named": false
+  },
+  {
+    "type": "cssClass",
+    "named": false
   },
   {
     "type": "dateformat",
@@ -3055,8 +3910,16 @@
     "named": false
   },
   {
+    "type": "destroy",
+    "named": false
+  },
+  {
     "type": "details",
     "named": false
+  },
+  {
+    "type": "diagram_type",
+    "named": true
   },
   {
     "type": "direction",
@@ -3076,6 +3939,10 @@
   },
   {
     "type": "direction tb",
+    "named": false
+  },
+  {
+    "type": "displayMode",
     "named": false
   },
   {
@@ -3099,7 +3966,7 @@
     "named": false
   },
   {
-    "type": "er_cardinarity_only_one",
+    "type": "er_alias_text",
     "named": true
   },
   {
@@ -3115,16 +3982,20 @@
     "named": false
   },
   {
+    "type": "flow_link_id",
+    "named": true
+  },
+  {
     "type": "flowchart",
+    "named": false
+  },
+  {
+    "type": "for",
     "named": false
   },
   {
     "type": "gantt",
     "named": false
-  },
-  {
-    "type": "gantt_task_data",
-    "named": true
   },
   {
     "type": "graph",
@@ -3151,6 +4022,10 @@
     "named": false
   },
   {
+    "type": "linkStyle",
+    "named": false
+  },
+  {
     "type": "links",
     "named": false
   },
@@ -3163,6 +4038,18 @@
     "named": false
   },
   {
+    "type": "many",
+    "named": false
+  },
+  {
+    "type": "many(0)",
+    "named": false
+  },
+  {
+    "type": "many(1)",
+    "named": false
+  },
+  {
     "type": "md_text",
     "named": true
   },
@@ -3171,11 +4058,55 @@
     "named": true
   },
   {
+    "type": "namespace",
+    "named": false
+  },
+  {
+    "type": "note",
+    "named": false
+  },
+  {
     "type": "note ",
     "named": false
   },
   {
+    "type": "note_line",
+    "named": false
+  },
+  {
+    "type": "off",
+    "named": false
+  },
+  {
+    "type": "one",
+    "named": false
+  },
+  {
+    "type": "one or many",
+    "named": false
+  },
+  {
+    "type": "one or more",
+    "named": false
+  },
+  {
+    "type": "one or zero",
+    "named": false
+  },
+  {
+    "type": "only one",
+    "named": false
+  },
+  {
     "type": "opt",
+    "named": false
+  },
+  {
+    "type": "option",
+    "named": false
+  },
+  {
+    "type": "optionally to",
     "named": false
   },
   {
@@ -3255,6 +4186,10 @@
     "named": false
   },
   {
+    "type": "sequence_alias",
+    "named": true
+  },
+  {
     "type": "showdata",
     "named": false
   },
@@ -3283,12 +4218,28 @@
     "named": false
   },
   {
+    "type": "state_description",
+    "named": true
+  },
+  {
     "type": "state_id",
     "named": true
   },
   {
+    "type": "state_stmt_scale",
+    "named": true
+  },
+  {
+    "type": "style",
+    "named": false
+  },
+  {
     "type": "subgraph",
     "named": false
+  },
+  {
+    "type": "target",
+    "named": true
   },
   {
     "type": "tb",
@@ -3299,7 +4250,15 @@
     "named": false
   },
   {
+    "type": "tickInterval",
+    "named": false
+  },
+  {
     "type": "title",
+    "named": false
+  },
+  {
+    "type": "to",
     "named": false
   },
   {
@@ -3315,7 +4274,31 @@
     "named": true
   },
   {
+    "type": "uk",
+    "named": false
+  },
+  {
     "type": "v",
+    "named": false
+  },
+  {
+    "type": "weekday",
+    "named": false
+  },
+  {
+    "type": "weekend",
+    "named": false
+  },
+  {
+    "type": "zero or many",
+    "named": false
+  },
+  {
+    "type": "zero or more",
+    "named": false
+  },
+  {
+    "type": "zero or one",
     "named": false
   },
   {
@@ -3344,6 +4327,10 @@
   },
   {
     "type": "|{",
+    "named": false
+  },
+  {
+    "type": "||",
     "named": false
   },
   {

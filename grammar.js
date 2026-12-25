@@ -5,7 +5,8 @@ const tokens = {
   _whitespace: /[ \t\r]+/,
   // Lines holding only blanks belong to the line break, which keeps mindmap indentation apart.
   _newline: /\n([ \t\r]*\n)*/,
-  comment: /%%([^\{].*)?\n/,
+  // Takes the blank lines that follow, as a line break does.
+  comment: /%%([^\{\n].*)?\n([ \t\r]*\n)*/,
   _md_start: /"`/,
   _md_end: /`"/,
 
@@ -18,17 +19,22 @@ const tokens = {
   direction_lr: kwd("direction lr"),
 
   // rest: /(?:[:]?(?:no)?wrap:)?[^#\n;]*/,
-  _sequence_rest_text: /[^#\n;]+/,
+  // `#...;` is an entity code, so its `;` does not end the text.
+  _sequence_rest_text: /([^#\n;]|#[a-zA-Z0-9]+;|#)+/,
   // tree-sitter doesn't support negative lookahead
   // TODO: Replicate more precise rule
   // sequence_actor: /[^\+\->:\n,;]+((?!(\-x|\-\-x|\-\)|\-\-\)))[\-]*[^\+\->:\n,;]+)*/,
-  _sequence_actor_word: /[^ \+\->:\n,;]+/,
+  // A `-` or `<` stays in a name unless it can start an arrow.
+  _sequence_actor_word:
+    /([^ +<>:\n,;\-@]|<[^ +<>:\n,;\-@]|@[^ +<>:\n,;\-{])([^ +<>:\n,;\-@]|<[^ +<>:\n,;\-@]|@[^ +<>:\n,;\-{]|-[^ +<>:\n,;\-x)|\\\/@])*/,
   solid_arrow: "->>",
   dotted_arrow: "-->>",
   solid_open_arrow: "->",
   dotted_open_arrow: "-->",
   solid_cross: "-x",
   dotted_cross: "--x",
+  bidirectional_solid_arrow: "<<->>",
+  bidirectional_dotted_arrow: "<<-->>",
   solid_point: "-)",
   dotted_point: "--)",
   sequence_signal_plus_sign: "+",
@@ -37,10 +43,11 @@ const tokens = {
   note_placement_right: kwd("right of"),
 
   /// tokens in class diagram
-  _class_name: /[a-zA-Z0-9_]+/,
-  _alpha_num_token: /[a-zA-Z0-9_~!?]+/,
+  _class_name: /[\p{L}\p{N}_]+([-.][\p{L}\p{N}_]+)*/,
+  _alpha_num_token: /[\p{L}\p{N}_~!?]+/,
+  _member_punctuation: /([^\s\p{L}\p{N}_~!?(){}<>*$;"]|[*$][^\s{}()<>;"*$])+/,
   // A `-` inside a flow chart id is part of it; two of them, or one before a dot, start a link.
-  _flow_id: /[a-zA-Z0-9_~!?]+(-[a-zA-Z0-9_~!?]+)*/,
+  _flow_id: /[\p{L}\p{N}_~!?]+([-.][\p{L}\p{N}_~!?]+)*/,
   _bquote_string: /`[^`]+`/,
   _dquote_string: /"[^"]+"/,
 
@@ -48,17 +55,18 @@ const tokens = {
   class_reltype_extension: choice("<|", "|>"),
   class_reltype_composition: "*",
   class_reltype_dependency: choice("<", ">"),
+  class_reltype_lollipop: "()",
   class_linetype_solid: "--",
   class_linetype_dotted: "..",
-  class_label: /[^:\n;]+/,
+  class_label: /[^\n;]+/,
 
   /// tokens in state diagram
   state_name: choice(
     "[*]", // initial/final state
-    /[_a-zA-Z0-9]+/,
+    /[_\p{L}\p{N}]+(-[_\p{L}\p{N}]+)*/,
   ),
   state_arrow: "-->",
-  state_description: /[^:\n;]+/,
+  state_description: /([^\n;#]|#[a-zA-Z0-9]+;|#)+/,
   state_hide_empty_description: kwd("hide empty description"),
   state_id: /[^:\n\s\-\{]+/,
   state_division: "--",
@@ -76,16 +84,16 @@ const tokens = {
   ),
 
   /// tokens in Gantt chart
-  gantt_meta_format: /[^#\n;]+/,
+  gantt_meta_format: /[^\n;]+/,
   // gantt_task_text: /[^#:\n;]+/,
-  gantt_task_text: repeat1(/[^#:\n;\s]+/),
-  gantt_task_data: /[^#:\n;]+/,
+  gantt_task_text: repeat1(/[^:\n;\s]+/),
+  gantt_task_data: /[^\n;]+/,
 
   /// tokens in pie chart
   pie_showdata: kwd("showdata"),
   pie_title: /[^\n;#]+/,
-  pie_label: /"[^"]*"/,
-  pie_value: /[\s]*[\d]+(\.[\d]+)?/,
+  pie_label: choice(/"[^"]*"/, /'[^']*'/),
+  pie_value: /[\s]*[+-]?[\d]+(\.[\d]+)?/,
 
   /// tokens in flow chart
   flowchart_direction_lr: choice(kwd("lr"), kwd("br"), ">"),
@@ -93,29 +101,36 @@ const tokens = {
   flowchart_direction_tb: choice(kwd("tb"), kwd("td"), "v"),
   flowchart_direction_bt: choice(kwd("bt"), "^"),
 
-  flow_text_literal: repeat1(/[^-|}\])\s\n;/\\]+/),
+  // A lone `-`, `/` or `\` is its own token, so that the longer closing brackets win over it.
+  flow_text_literal: repeat1(choice(/([^\[\](){}|"\s\/\\\-]|[\/\\\-][^\[\](){}|"\s\/\\\-])+/, /[\/\\\-]/)),
   flow_text_quoted: /"[^"]*"/,
 
   // 適当
-  flow_link_arrow: choice(/[xo<]?--+[-xo>]/, /[xo<]?==+[=xo>]/, /[xo<]?-?\.+-[xo>]/),
+  flow_link_arrow: choice(/[xo<]?--+[-xo>]/, /[xo<]?==+[=xo>]/, /[xo<]?-?\.+-[xo>]?/, /~~~+/),
+  flow_link_id: /[\p{L}\p{N}_\-]+@/,
+  _quoted: /"[^"]*"/,
+  _line_text: /[^\n;"]+/,
   flow_link_arrow_start: choice(/[xo<]?--+/, /[xo<]?==+/, /[xo<]?-\.+/),
 
   /// tokens in ER diagram
   _er_word: /"[^"]*"/,
-  _er_alphanum: /[A-Za-z][A-Za-z0-9\-_]*/,
+  _er_alphanum: /[\p{L}_*][\p{L}\p{N}\-_.]*/,
+  _er_attribute_word: /`[^`\n]*`|[\p{L}_*][\p{L}\p{N}\-_.*]*(\([^)\n]*\))?(\[[^\]\n]*\])*(~[^~\n]*~)?/,
 
-  er_cardinarity_zero_or_one: choice("|o", "o|"),
-  er_cardinarity_zero_or_more: choice("}o", "o{"),
-  er_cardinarity_one_or_more: choice("}|", "|{"),
-  er_cardinarity_only_one: "||",
-  er_reltype_non_identifying: choice("..", ".-", "-."),
-  er_reltype_identifying: "--",
+  er_cardinarity_zero_or_one: choice("|o", "o|", "one or zero", "zero or one"),
+  er_cardinarity_zero_or_more: choice("}o", "o{", "zero or more", "zero or many", "many(0)", "0+", "many"),
+  er_cardinarity_one_or_more: choice("}|", "|{", "one or more", "one or many", "many(1)", "1+"),
+  er_cardinarity_only_one: choice("||", "only one", "1", "one"),
+  er_reltype_non_identifying: choice("..", ".-", "-.", "optionally to"),
+  er_reltype_identifying: choice("--", "to"),
 
   er_attribute_key_type_pk: kwd("pk"),
   er_attribute_key_type_fk: kwd("fk"),
+  er_attribute_key_type_uk: kwd("uk"),
 
   // tokens in mindmap diagram
-  _mindmap_text: /[^(){}\[\]\n\r]+/,
+  // Starts with neither a blank, which is indentation, nor `%%`, which is a comment.
+  _mindmap_text: /([^(){}\[\]\n\r \t%]|%[^%(){}\[\]\n\r])[^(){}\[\]\n\r]*/,
 };
 
 const tokensFunc = Object.fromEntries(Object.entries(tokens).map(([k, v]) => [k, (_) => v]));
@@ -164,6 +179,7 @@ module.exports = grammar({
           $.diagram_er,
           $.diagram_mindmap,
           $.diagram_packet,
+          $.diagram_other,
         ),
       ),
 
@@ -173,7 +189,77 @@ module.exports = grammar({
 
     directive: ($) => seq("%%{", $.type_directive, alias(/[^%]*\}%%/, $.arg_directive)),
 
+    // accessibility statements, accepted by every diagram
+    _accessibility: ($) => choice($.acc_title, $.acc_description),
+    acc_title: ($) => seq("accTitle", ":", optional(alias($._acc_line, $.acc_text))),
+    acc_description: ($) =>
+      choice(
+        seq("accDescr", ":", optional(alias($._acc_line, $.acc_text))),
+        seq("accDescr", "{", optional(alias($._acc_block, $.acc_text)), "}"),
+      ),
+    _acc_line: (_) => token(/[^\n]+/),
+    _acc_block: (_) => token(/[^}]+/),
+
+    // `classDef`, `class`, `style` and friends, shared by the flow, state and ER diagrams
+    stmt_class_def: ($) => prec.right(seq("classDef", $.target_list, $.style_text, optional(";"))),
+    stmt_class: ($) => seq("class", $.target_list, alias($._flow_id, $.class_style_name)),
+    stmt_style: ($) => prec.right(seq("style", $.target_list, $.style_text, optional(";"))),
+    stmt_link_style: ($) => seq("linkStyle", $.target_list, $.style_text),
+    stmt_click: ($) => seq("click", alias($._flow_id, $.click_target), $.click_action),
+    target_list: ($) => sep(alias($._flow_id, $.target), ","),
+    click_action: ($) => repeat1(choice($._quoted, $._line_text)),
+    style_text: (_) => token(/[^\n;]+/),
+    _class_suffix: ($) => seq(":::", alias($._flow_id, $.class_style_name)),
+
     _direction: ($) => choice($.direction_tb, $.direction_bt, $.direction_rl, $.direction_lr),
+
+    // Diagram types without a grammar of their own: the header, then opaque lines.
+    diagram_other: ($) => seq($.diagram_type, repeat(choice($.diagram_line, $._newline))),
+    diagram_type: (_) =>
+      token(
+        prec(
+          2,
+          new RegExp(
+            `(${[
+              "agentflow",
+              "architecture",
+              "block",
+              "c4",
+              "C4Component",
+              "C4Container",
+              "C4Context",
+              "C4Deployment",
+              "C4Dynamic",
+              "cynefin",
+              "eventmodeling",
+              "gitGraph",
+              "info",
+              "ishikawa",
+              "journey",
+              "kanban",
+              "quadrantChart",
+              "radar",
+              "railroad",
+              "railroad-abnf",
+              "railroad-ebnf",
+              "railroad-peg",
+              "requirement",
+              "requirementDiagram",
+              "sankey",
+              "swimlane",
+              "timeline",
+              "treemap",
+              "treeView",
+              "usecase",
+              "venn",
+              "wardley",
+              "xychart",
+              "zenuml",
+            ].join("|")})(-beta)?`,
+          ),
+        ),
+      ),
+    diagram_line: (_) => token(/[^\n]+/),
 
     /// sequence diagram
     diagram_sequence: ($) => seq(kwd("sequenceDiagram"), repeat(choice($._sequence_stmt, $._newline))),
@@ -197,6 +283,12 @@ module.exports = grammar({
         $.sequence_stmt_opt,
         $.sequence_stmt_alt,
         $.sequence_stmt_par,
+        $.sequence_stmt_critical,
+        $.sequence_stmt_break,
+        $.sequence_stmt_box,
+        $.sequence_stmt_create,
+        $.sequence_stmt_destroy,
+        $._accessibility,
       ),
 
     _sequence_participant_type: ($) => choice(kwd("participant"), kwd("actor")),
@@ -205,6 +297,7 @@ module.exports = grammar({
       seq(
         $._sequence_participant_type,
         $.sequence_actor,
+        optional($.shape_data),
         optional(seq(kwd("as"), alias($._sequence_rest_text, $.sequence_alias))),
         $._newline,
       ),
@@ -216,6 +309,11 @@ module.exports = grammar({
         $._newline,
       ),
     sequence_actor: ($) => repeat1($._sequence_actor_word),
+    shape_data: ($) => seq("@{", repeat(choice($._quoted, /'[^']*'/, /[^}"']+/)), "}"),
+
+    sequence_stmt_create: ($) => seq(kwd("create"), choice($.sequence_stmt_participant, $._sequence_create_bare)),
+    _sequence_create_bare: ($) => seq($.sequence_actor, $._newline),
+    sequence_stmt_destroy: ($) => seq(kwd("destroy"), $.sequence_actor, $._newline),
 
     sequence_stmt_signal: ($) =>
       seq(
@@ -224,7 +322,7 @@ module.exports = grammar({
         optional(choice($.sequence_signal_plus_sign, $.sequence_signal_minus_sign)),
         $.sequence_actor,
         ":",
-        $.sequence_text,
+        optional($.sequence_text),
         $._newline,
       ),
     sequence_signal_type: ($) =>
@@ -237,10 +335,14 @@ module.exports = grammar({
         $.dotted_cross,
         $.solid_point,
         $.dotted_point,
+        $.bidirectional_solid_arrow,
+        $.bidirectional_dotted_arrow,
       ),
     sequence_text: ($) => $._sequence_rest_text,
 
-    sequence_stmt_autonumber: (_) => kwd("autonumber"),
+    sequence_stmt_autonumber: ($) =>
+      prec.right(seq(kwd("autonumber"), optional(choice("off", seq($._number, optional($._number)))))),
+    _number: (_) => token(/[0-9]*\.?[0-9]+/),
     sequence_stmt_activate: ($) => seq(kwd("activate"), $.sequence_actor, $._newline),
     sequence_stmt_deactivate: ($) => seq(kwd("deactivate"), $.sequence_actor, $._newline),
 
@@ -263,12 +365,12 @@ module.exports = grammar({
 
     sequence_note_placement: ($) => choice($.note_placement_left, $.note_placement_right),
 
-    sequence_stmt_title: ($) => seq(kwd("title"), ":", alias($._sequence_rest_text, $.title), $._newline),
+    sequence_stmt_title: ($) => seq(kwd("title"), optional(":"), alias($._sequence_rest_text, $.title), $._newline),
 
     sequence_stmt_loop: ($) =>
       seq(
         kwd("loop"),
-        $.sequence_text,
+        optional($.sequence_text),
         $._newline,
         optional(alias($._sequence_subdocument, $.sequence_stmt_loop_inner)),
         kwd("end"),
@@ -276,7 +378,7 @@ module.exports = grammar({
     sequence_stmt_rect: ($) =>
       seq(
         kwd("rect"),
-        $.sequence_text,
+        optional($.sequence_text),
         $._newline,
         optional(alias($._sequence_subdocument, $.sequence_stmt_rect_inner)),
         kwd("end"),
@@ -284,7 +386,7 @@ module.exports = grammar({
     sequence_stmt_opt: ($) =>
       seq(
         kwd("opt"),
-        $.sequence_text,
+        optional($.sequence_text),
         $._newline,
         optional(alias($._sequence_subdocument, $.sequence_stmt_opt_inner)),
         kwd("end"),
@@ -294,9 +396,17 @@ module.exports = grammar({
     sequence_stmt_alt: ($) =>
       seq(
         kwd("alt"),
-        $.sequence_text,
+        optional($.sequence_text),
         $._newline,
-        sep(alias($._sequence_subdocument, $.sequence_stmt_alt_branch), kwd("else")),
+        optional(alias($._sequence_subdocument, $.sequence_stmt_alt_branch)),
+        repeat(
+          seq(
+            kwd("else"),
+            optional($.sequence_text),
+            $._newline,
+            optional(alias($._sequence_subdocument, $.sequence_stmt_alt_branch)),
+          ),
+        ),
         kwd("end"),
       ),
 
@@ -317,13 +427,44 @@ module.exports = grammar({
         kwd("end"),
       ),
 
+    sequence_stmt_critical: ($) =>
+      seq(
+        kwd("critical"),
+        optional($.sequence_text),
+        $._newline,
+        optional(alias($._sequence_subdocument, $.sequence_stmt_alt_branch)),
+        repeat(
+          seq(
+            kwd("option"),
+            optional($.sequence_text),
+            $._newline,
+            optional(alias($._sequence_subdocument, $.sequence_stmt_alt_branch)),
+          ),
+        ),
+        kwd("end"),
+      ),
+    sequence_stmt_break: ($) =>
+      seq(
+        kwd("break"),
+        optional($.sequence_text),
+        $._newline,
+        optional(alias($._sequence_subdocument, $.sequence_stmt_break_inner)),
+        kwd("end"),
+      ),
+    sequence_stmt_box: ($) =>
+      seq(
+        kwd("box"),
+        optional($.sequence_text),
+        $._newline,
+        optional(alias($._sequence_subdocument, $.sequence_stmt_box_inner)),
+        kwd("end"),
+      ),
+
     /// class diagram
     diagram_class: ($) =>
       seq(
         choice(kwd("classDiagram-v2"), kwd("classDiagram")),
-        $._newline,
-        sep($._class_stmt, $._newline),
-        optional($._newline),
+        optional(seq($._newline, optional(seq(sep($._class_stmt, $._newlines), optional($._newlines))))),
         // repeat(choice($._class_stmt, $._newline))
       ),
 
@@ -333,18 +474,40 @@ module.exports = grammar({
         $.class_stmt_class,
         $.class_stmt_method,
         $.class_stmt_annotation,
-        // TODO
-        // $.class_stmt_click,
-        // $.class_stmt_css,
+        $.class_stmt_namespace,
+        $.class_stmt_note,
+        $.class_stmt_direction,
+        $.class_stmt_interaction,
+        $.stmt_class_def,
+        $.stmt_style,
+        $._accessibility,
       ),
+
+    class_stmt_namespace: ($) =>
+      seq(
+        "namespace",
+        $.class_name,
+        optional($.class_display_label),
+        "{",
+        optional($._newlines),
+        optional(seq(sep($._class_stmt, $._newlines), optional($._newlines))),
+        "}",
+      ),
+    class_display_label: ($) => seq("[", alias($._quoted, $.class_label), "]"),
+    class_stmt_note: ($) => seq("note", optseq("for", $.class_name), alias($._quoted, $.note_content)),
+    class_stmt_direction: ($) => seq("direction", choice("TB", "TD", "BT", "RL", "LR")),
+    class_stmt_interaction: ($) =>
+      seq(choice("click", "link", "callback", "cssClass"), choice($.class_name, $._quoted), $.click_action),
 
     class_stmt_relation: ($) =>
       seq(
         $.class_name,
+        optional($._class_suffix),
         optional(alias($._dquote_string, $.cardinality)),
         $.class_relation,
         optional(alias($._dquote_string, $.cardinality)),
         $.class_name,
+        optional($._class_suffix),
         optseq(":", optional($.class_label)),
       ),
     class_name: ($) => seq($.class_name_body, optional($.class_generics)),
@@ -357,6 +520,7 @@ module.exports = grammar({
         $.class_reltype_extension,
         $.class_reltype_composition,
         $.class_reltype_dependency,
+        $.class_reltype_lollipop,
       ),
     _class_linetype: ($) => choice($.class_linetype_solid, $.class_linetype_dotted),
 
@@ -364,12 +528,13 @@ module.exports = grammar({
       seq(
         "class",
         $.class_name,
-        optseq(":::", alias($._alpha_num_token, $.class_style_name)),
+        optional($.class_display_label),
+        optional($.class_annotation_line),
+        optional($._class_suffix),
         optseq(
           "{",
-          optional($._newline),
-          sep(choice($.class_method_line, $.class_annotation_line), $._newline),
-          optional($._newline),
+          optional($._newlines),
+          optional(seq(sep(choice($.class_method_line, $.class_annotation_line), $._newlines), optional($._newlines))),
           "}",
         ),
       ),
@@ -383,7 +548,7 @@ module.exports = grammar({
             alias("~", $.class_visibility_internal),
           ),
         ),
-        repeat1(choice("(", ")", $._alpha_num_token)),
+        repeat1(choice("(", ")", "<", ">", $._alpha_num_token, $._member_punctuation, $._quoted)),
         optional(choice(alias("*", $.class_classifier_abstract), alias("$", $.class_classifier_static))),
       ),
     class_annotation_line: ($) => seq("<<", alias($._alpha_num_token, $.annotation), ">>"),
@@ -398,9 +563,9 @@ module.exports = grammar({
     diagram_state: ($) =>
       seq(
         choice(kwd("stateDiagram"), kwd("stateDiagram-v2")),
-        optional($._newline),
+        optional($._newlines),
         sep($._state_stmt, $._newline),
-        optional($._newline),
+        optional($._newlines),
       ),
     _state_stmt: ($) =>
       choice(
@@ -421,17 +586,36 @@ module.exports = grammar({
         $.state_division,
         $.state_note,
         $._direction,
+        $.stmt_class_def,
+        $.stmt_class,
+        $.stmt_style,
+        $.stmt_click,
+        $.state_stmt_scale,
+        $._accessibility,
       ),
+    state_stmt_scale: (_) => token(prec(1, /scale[ \t]+[0-9]+([ \t]+width)?/)),
 
     state_stmt_simple: ($) =>
-      choice(seq($.state_name, optseq(":", $.state_description)), seq(kwd("state "), $.state_alias)),
+      choice(
+        seq($.state_name, optional($._class_suffix), optseq(":", $.state_description)),
+        seq(kwd("state "), choice($.state_alias, seq($.state_name, optseq(":", $.state_description)))),
+        seq(kwd("state "), alias($._dquote_string, $.state_description)),
+      ),
 
-    state_stmt_arrow: ($) => seq($.state_name, $.state_arrow, $.state_name, optseq(":", $.state_description)),
+    state_stmt_arrow: ($) =>
+      seq(
+        $.state_name,
+        optional($._class_suffix),
+        $.state_arrow,
+        $.state_name,
+        optional($._class_suffix),
+        optseq(":", optional($.state_description)),
+      ),
 
     state_stmt_composite: ($) =>
       seq(kwd("state "), choice($.state_name, $.state_alias), optseq(kwd("as"), $.state_id), $.state_composite_body),
     state_composite_body: ($) =>
-      seq("{", optional($._newline), sep($._state_stmt, optional($._newline)), optional($._newline), "}"),
+      seq("{", optional($._newlines), sep($._state_stmt, optional($._newlines)), optional($._newlines), "}"),
 
     state_stmt_annotation: ($) => seq(kwd("state "), $.state_name, $._state_annotation),
 
@@ -441,16 +625,21 @@ module.exports = grammar({
 
     _state_annotation: ($) => choice($.state_annotation_fork, $.state_annotation_join, $.state_annotation_choice),
 
-    state_note: ($) =>
+    state_note: ($) => choice($._state_floating_note, $._state_placed_note),
+    _state_floating_note: ($) => seq(kwd("note "), alias($._dquote_string, $.note_content), kwd("as"), $.state_id),
+    _state_placed_note: ($) =>
       seq(
         kwd("note "),
         $.state_note_placement,
         $.state_name,
         choice(
           seq(":", optional(alias($.state_description, $.note_content))),
-          // seq($._newline, alias(repeat(seq(/[^\n]+/, $._newline)), $.note_content), optional(/\s+/), kwd("end note"))
+          seq($._newline, optional(alias($._state_note_lines, $.note_content)), $._state_note_end),
         ),
       ),
+    _state_note_lines: ($) => repeat1(seq(alias($._state_note_line, "note_line"), $._newline)),
+    _state_note_line: (_) => token(/[^ \t\r\n][^\n]*/),
+    _state_note_end: (_) => token(prec(1, /[eE][nN][dD] [nN][oO][tT][eE]/)),
     state_note_placement: ($) => choice($.note_placement_left, $.note_placement_right),
 
     /// Gantt chart
@@ -468,8 +657,12 @@ module.exports = grammar({
         $.gantt_stmt_title,
         $.gantt_stmt_section,
         $.gantt_stmt_task,
-        // $.gantt_stmt_click,
+        $.gantt_stmt_setting,
+        $.stmt_click,
+        $._accessibility,
       ),
+    gantt_stmt_setting: ($) =>
+      seq(choice("weekday", "weekend", "tickInterval", "displayMode"), alias($.gantt_meta_format, $.gantt_setting)),
 
     gantt_stmt_dateformat: ($) => seq(kwd("dateformat"), alias($.gantt_meta_format, $.gantt_date_format)),
     gantt_stmt_inclusiveenddates: ($) => seq(kwd("inclusiveenddates"), alias($.gantt_meta_format, $.gantt_end_dates)),
@@ -486,7 +679,7 @@ module.exports = grammar({
     /// pie chart
     diagram_pie: ($) => seq(kwd("pie"), optional($.pie_showdata), repeat(choice($._pie_stmt, $._newline))),
 
-    _pie_stmt: ($) => choice($.pie_stmt_title, $.pie_stmt_element),
+    _pie_stmt: ($) => choice($.pie_stmt_title, $.pie_stmt_element, $._accessibility),
 
     pie_stmt_title: ($) => seq(kwd("title"), optional($.pie_title)),
 
@@ -498,8 +691,7 @@ module.exports = grammar({
         choice(kwd("flowchart"), kwd("graph")),
         choice($._flowchart_direction, $._newline),
         optional($._flow_stmt_end),
-        sep($._flow_stmt, $._flow_stmt_end),
-        optional($._flow_stmt_end),
+        optional(seq(sep($._flow_stmt, $._flow_stmt_end), optional($._flow_stmt_end))),
       ),
     _flowchart_direction: ($) =>
       choice($.flowchart_direction_lr, $.flowchart_direction_rl, $.flowchart_direction_tb, $.flowchart_direction_bt),
@@ -507,34 +699,39 @@ module.exports = grammar({
     _flow_stmt: ($) =>
       choice(
         $.flow_stmt_vertice,
-        // $.flow_stmt_style,
-        // $.flow_stmt_linkstyle,
-        // $.flow_stmt_classdef,
-        // $.flow_stmt_class,
+        $.stmt_style,
+        $.stmt_link_style,
+        $.stmt_class_def,
+        $.stmt_class,
+        $.stmt_click,
         $.flow_stmt_subgraph,
         $.flow_stmt_direction,
+        $._accessibility,
       ),
 
     flow_stmt_direction: ($) => seq(kwd("direction"), $._flowchart_direction),
 
-    flow_stmt_vertice: ($) => sep($.flow_node, $._flow_link),
+    flow_stmt_vertice: ($) => seq($.flow_node, repeat(seq(optional($.flow_link_id), $._flow_link, $.flow_node))),
 
     flow_node: ($) => sep($.flow_vertex, "&"),
 
     _flow_link: ($) => choice($.flow_link_simplelink, $.flow_link_arrowtext, $.flow_link_middletext),
 
     flow_link_simplelink: ($) => seq($.flow_link_arrow),
-    flow_link_arrowtext: ($) => seq($.flow_link_arrow, "|", $.flow_arrow_text, "|"),
+    flow_link_arrowtext: ($) => seq($.flow_link_arrow, "|", alias($._flow_pipe_text, $.flow_arrow_text), "|"),
+    _flow_pipe_text: (_) => token(prec(1, /("[^"]*"|[^|"\n])+/)),
     flow_link_middletext: ($) => seq($.flow_link_arrow_start, $.flow_arrow_text, $.flow_link_arrow),
-    flow_arrow_text: ($) => repeat1($._alpha_num_token),
+    flow_arrow_text: ($) => repeat1(choice($._quoted, /([^\s|"\-=.]|[\-=.][^\s|"\-=.>])+/, /[\-=.]/)),
 
     flow_vertex_id: ($) => $._flow_id,
 
-    flow_vertex: ($) => seq($.flow_vertex_id, optional($._flow_vertex_kind)),
+    flow_vertex: ($) =>
+      seq($.flow_vertex_id, optional($._flow_vertex_kind), optional($.shape_data), optional($._class_suffix)),
     _flow_vertex_kind: ($) =>
       choice(
         $.flow_vertex_square,
         $.flow_vertex_circle,
+        $.flow_vertex_double_circle,
         $.flow_vertex_ellipse,
         $.flow_vertex_stadium,
         $.flow_vertex_subroutine,
@@ -549,14 +746,15 @@ module.exports = grammar({
         $.flow_vertex_leanright,
         $.flow_vertex_leanleft,
       ),
-    flow_vertex_square: ($) => seq("[", $._flow_text, "]"),
-    flow_vertex_circle: ($) => seq("((", $._flow_text, "))"),
+    flow_vertex_square: ($) => seq("[", optional($._flow_text), "]"),
+    flow_vertex_circle: ($) => seq("((", optional($._flow_text), "))"),
+    flow_vertex_double_circle: ($) => seq("(((", $._flow_text, ")))"),
     flow_vertex_ellipse: ($) => seq("(-", $._flow_text, "-)"),
     flow_vertex_stadium: ($) => seq("([", $._flow_text, "])"),
     flow_vertex_subroutine: ($) => seq("[[", $._flow_text, "]]"),
     flow_vertex_rect: ($) => seq("[|", $._flow_text, "|]"),
     flow_vertex_cylinder: ($) => seq("[(", $._flow_text, ")]"),
-    flow_vertex_round: ($) => seq("(", $._flow_text, ")"),
+    flow_vertex_round: ($) => seq("(", optional($._flow_text), ")"),
     flow_vertex_diamond: ($) => seq("{", $._flow_text, "}"),
     flow_vertex_hexagon: ($) => seq("{{", $._flow_text, "}}"),
     flow_vertex_odd: ($) => seq(">", $._flow_text, "]"),
@@ -569,24 +767,53 @@ module.exports = grammar({
     flow_stmt_subgraph: ($) =>
       seq(
         "subgraph",
-        optional(choice(seq($.flow_vertex_id, "[", $.flow_vertex_text, "]"), seq($.flow_vertex_text))),
+        optional(choice(seq($.flow_vertex_id, "[", alias($._flow_title, $.flow_vertex_text), "]"), $.flow_vertex_text)),
         choice(";", $._newline),
         optional($.flow_stmt_subgraph_inner),
         "end",
       ),
     flow_stmt_subgraph_inner: ($) => repeat1(seq($._flow_stmt, $._flow_stmt_end)),
-    _flow_stmt_end: ($) => choice($._newline, seq(";", optional($._newline))),
-    flow_vertex_text: ($) => repeat1($._flow_id),
+    _flow_title: (_) => token(prec(1, /("[^"]*"|[^\]"\n])+/)),
+    _flow_stmt_end: ($) => repeat1(choice($._newline, ";")),
+    _newlines: ($) => repeat1($._newline),
+    flow_vertex_text: ($) => choice($._quoted, repeat1(choice($._flow_id, /[^\s\[\];"\p{L}\p{N}_~!?]+/))),
 
     /// ER diagram
-    diagram_er: ($) => seq(kwd("erdiagram"), optional($._newline), sep($._er_stmt, $._newline), optional($._newline)),
+    diagram_er: ($) =>
+      seq(kwd("erdiagram"), optional($._newlines), sep($._er_stmt, $._newlines), optional($._newlines)),
 
-    _er_stmt: ($) => choice($.er_stmt_entity, $.er_stmt_entity_relation, $.er_stmt_entity_block),
+    _er_stmt: ($) =>
+      choice(
+        $.er_stmt_entity,
+        $.er_stmt_entity_relation,
+        $.er_stmt_entity_block,
+        $.er_stmt_subgraph,
+        $.flow_stmt_direction,
+        $.stmt_class_def,
+        $.stmt_class,
+        $.stmt_style,
+        $._accessibility,
+      ),
+    er_stmt_subgraph: ($) =>
+      seq(
+        "subgraph",
+        optional(
+          choice(
+            seq($.flow_vertex_id, optseq("[", alias($._flow_title, $.flow_vertex_text), "]")),
+            alias($._quoted, $.flow_vertex_text),
+          ),
+        ),
+        $._newline,
+        optional(seq(sep($._er_stmt, $._newlines), optional($._newlines))),
+        "end",
+      ),
 
-    er_stmt_entity: ($) => $.er_entity_name,
+    er_stmt_entity: ($) => $._er_entity,
+    _er_entity: ($) => seq($.er_entity_name, optional($.er_entity_alias), optional($._class_suffix)),
+    er_entity_alias: ($) => seq("[", alias($._flow_title, $.er_alias_text), "]"),
 
-    er_stmt_entity_relation: ($) => seq($.er_entity_name, $.er_relation, $.er_entity_name, ":", $.er_role),
-    er_entity_name: ($) => $._er_alphanum,
+    er_stmt_entity_relation: ($) => seq($._er_entity, $.er_relation, $._er_entity, ":", $.er_role),
+    er_entity_name: ($) => choice($._er_alphanum, $._er_word),
     er_relation: ($) => seq($._er_cardinarity, $._er_reltype, $._er_cardinarity),
     _er_cardinarity: ($) =>
       choice(
@@ -598,7 +825,8 @@ module.exports = grammar({
     _er_reltype: ($) => choice($.er_reltype_non_identifying, $.er_reltype_identifying),
     er_role: ($) => choice($._er_word, $._er_alphanum),
 
-    er_stmt_entity_block: ($) => seq($.er_entity_name, "{", $._newline, optional($.er_stmt_entity_block_inner), "}"),
+    er_stmt_entity_block: ($) =>
+      seq($._er_entity, "{", optional($._newlines), optional($.er_stmt_entity_block_inner), "}"),
 
     er_stmt_entity_block_inner: ($) => repeat1($.er_attribute),
 
@@ -606,15 +834,16 @@ module.exports = grammar({
       seq(
         $.er_attribute_type,
         $.er_attribute_name,
-        optional($._er_attribute_key_type),
+        optseq($._er_attribute_key_type, repeat(seq(",", $._er_attribute_key_type))),
         optional($.er_attribute_comment),
-        $._newline,
+        optional($._newlines),
       ),
 
-    er_attribute_type: ($) => $._er_alphanum,
-    er_attribute_name: ($) => $._er_alphanum,
+    er_attribute_type: ($) => $._er_attribute_word,
+    er_attribute_name: ($) => $._er_attribute_word,
 
-    _er_attribute_key_type: ($) => choice($.er_attribute_key_type_pk, $.er_attribute_key_type_fk),
+    _er_attribute_key_type: ($) =>
+      choice($.er_attribute_key_type_pk, $.er_attribute_key_type_fk, $.er_attribute_key_type_uk),
 
     er_attribute_comment: ($) => $._er_word,
 
@@ -624,13 +853,13 @@ module.exports = grammar({
         reserved("mindmap"),
         $._newline,
         // repeat($.mmap_node),
-        sep($.mmap_node, $._newline),
-        optional($._newline),
+        sep(choice($.mmap_node, $._accessibility), $._newlines),
+        optional($._newlines),
       ),
 
     mmap_node: ($) =>
       seq(
-        $._whitespace,
+        optional($._whitespace),
         $.mmap_node_id,
         optional(
           choice(
@@ -650,7 +879,8 @@ module.exports = grammar({
     mmap_markdown: ($) => prec(1, seq($._md_start, alias(/[^`"]+/, $.md_text), $._md_end)),
     mmap_text: (_) => /[^"(){}\[\]\n\r][^(){}\[\]\n\r]*/,
 
-    mmap_node_content: ($) => choice($.mmap_markdown, $.mmap_text),
+    mmap_node_content: ($) => choice($.mmap_markdown, $.mmap_text, alias($._mmap_quoted, $.mmap_text)),
+    _mmap_quoted: (_) => token(prec(1, /"[^"`]*"/)),
 
     mmap_node_square: ($) => seq("[", $.mmap_node_content, "]"),
     mmap_node_rounded: ($) => seq("(", $.mmap_node_content, ")"),
@@ -667,11 +897,13 @@ module.exports = grammar({
     diagram_packet: ($) =>
       seq(
         choice(kwd("packet"), kwd("packet-beta")),
-        repeat(seq(optional($._newline), $.packet_field)),
+        repeat(seq(optional($._newline), choice($.packet_field, $.packet_title, $._accessibility))),
         // repeated $._newline allows comments with empty lines in between
         // to follow
         repeat($._newline),
       ),
+
+    packet_title: ($) => seq("title", alias($._acc_line, $.title)),
 
     packet_field: ($) => seq($.packet_field_bits, ":", '"', $.packet_field_label, '"'),
 

@@ -55,6 +55,26 @@
  "packet"
  "packet-beta"
 
+ "accTitle"
+ "accDescr"
+ "classDef"
+ "style"
+ "linkStyle"
+ "click"
+ "namespace"
+ "note"
+ "critical"
+ "option"
+ "break"
+ "box"
+ "create"
+ "destroy"
+ "weekday"
+ "weekend"
+ "tickInterval"
+ "displayMode"
+ (diagram_type)
+
  ] @keyword
 
 [
@@ -182,3 +202,16 @@
 
 (packet_field_bits) @operator
 (packet_field_label) @string
+
+[
+ (bidirectional_solid_arrow)
+ (bidirectional_dotted_arrow)
+ (class_reltype_lollipop)
+ ] @operator
+
+(flow_link_id) @label
+(class_style_name) @type
+(acc_text) @string
+(style_text) @string
+(note_content) @string
+(er_attribute_key_type_uk) @keyword

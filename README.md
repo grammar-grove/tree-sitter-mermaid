@@ -16,6 +16,15 @@ This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg
 pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
 `metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
+## Limitations
+
+- Sequence, class, state, ER, Gantt, pie, flowchart, mindmap and packet diagrams have structure. Every other diagram type
+  (`gitGraph`, `journey`, `timeline`, `C4Context`, the `-beta` types and so on) is a `diagram_other`: its `diagram_type` and
+  one opaque `diagram_line` per line.
+- The sequence half arrows (`-|\`, `//-` and the like) and `()` central connections are not parsed.
+- Parentheses and brackets in an unquoted flowchart label are an error, as in Mermaid.
+- A `%%` comment at the end of a statement's line takes the line break with it, so the next line is an error.
+
 ## Develop
 
 Install [mise](https://mise.jdx.dev) and a C compiler, then:

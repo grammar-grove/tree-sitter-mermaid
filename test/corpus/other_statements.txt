@@ -1,0 +1,203 @@
+================================================================================
+Class namespaces, notes and members
+================================================================================
+classDiagram
+  direction LR
+  namespace N {
+    class C["label"] {
+      +List<int> ids
+      +login(u: string) bool
+    }
+  }
+  note for C "text"
+  C ()-- D : a: b
+  style C fill:#f96
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_class
+    (class_stmt_direction)
+    (class_stmt_namespace
+      (class_name
+        (class_name_body))
+      (class_stmt_class
+        (class_name
+          (class_name_body))
+        (class_display_label
+          (class_label))
+        (class_method_line
+          (class_visibility_public))
+        (class_method_line
+          (class_visibility_public))))
+    (class_stmt_note
+      (class_name
+        (class_name_body))
+      (note_content))
+    (class_stmt_relation
+      (class_name
+        (class_name_body))
+      (class_relation
+        (class_reltype_lollipop)
+        (class_linetype_solid))
+      (class_name
+        (class_name_body))
+      (class_label))
+    (stmt_style
+      (target_list
+        (target))
+      (style_text))))
+
+================================================================================
+State notes, aliases and classes
+================================================================================
+stateDiagram-v2
+  state Lonely
+  state "Waiting"
+  classDef hot fill:#f96;
+  [*] --> A:::hot
+  note right of A
+    one
+    two
+  end note
+  note "floating" as N
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_state
+    (state_stmt_simple
+      (state_name))
+    (state_stmt_simple
+      (state_description))
+    (stmt_class_def
+      (target_list
+        (target))
+      (style_text))
+    (state_stmt_arrow
+      (state_name)
+      (state_arrow)
+      (state_name)
+      (class_style_name))
+    (state_note
+      (state_note_placement
+        (note_placement_right))
+      (state_name)
+      (note_content))
+    (state_note
+      (note_content)
+      (state_id))))
+
+================================================================================
+ER attributes, aliases and subgraphs
+================================================================================
+erDiagram
+  p[Person] {
+    string[] parts UK
+    varchar(255) name PK, FK "x"
+  }
+  subgraph s [Sales]
+    "A b" one or more to many p : has
+  end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_er
+    (er_stmt_entity_block
+      (er_entity_name)
+      (er_entity_alias
+        (er_alias_text))
+      (er_stmt_entity_block_inner
+        (er_attribute
+          (er_attribute_type)
+          (er_attribute_name)
+          (er_attribute_key_type_uk))
+        (er_attribute
+          (er_attribute_type)
+          (er_attribute_name)
+          (er_attribute_key_type_pk)
+          (er_attribute_key_type_fk)
+          (er_attribute_comment))))
+    (er_stmt_subgraph
+      (flow_vertex_id)
+      (flow_vertex_text)
+      (er_stmt_entity_relation
+        (er_entity_name)
+        (er_relation
+          (er_cardinarity_one_or_more)
+          (er_reltype_identifying)
+          (er_cardinarity_zero_or_more))
+        (er_entity_name)
+        (er_role)))))
+
+================================================================================
+Mindmap quoted text
+================================================================================
+mindmap
+root["A (quoted) string"]
+  child
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_mindmap
+    (mmap_node
+      (mmap_node_id)
+      (mmap_node_square
+        (mmap_node_content
+          (mmap_text))))
+    (mmap_node
+      (mmap_node_id))))
+
+================================================================================
+Gantt settings and pie quotes
+================================================================================
+gantt
+  todayMarker stroke:#00f,opacity:0.5
+  weekend friday
+  Task #1 :a1, 1d
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_gantt
+    (gantt_stmt_todaymarker
+      (gantt_today_marker))
+    (gantt_stmt_setting
+      (gantt_setting))
+    (gantt_stmt_task
+      (gantt_task_text)
+      (gantt_task_data))))
+
+================================================================================
+Pie single quoted labels
+================================================================================
+pie
+  accTitle: Pets
+  'Dogs' : 10
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_pie
+    (acc_title
+      (acc_text))
+    (pie_stmt_element
+      (pie_label)
+      (pie_value))))
+
+================================================================================
+Diagram types without a grammar
+================================================================================
+gitGraph
+  commit id: "a"
+  branch develop
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_other
+    (diagram_type)
+    (diagram_line)
+    (diagram_line)))

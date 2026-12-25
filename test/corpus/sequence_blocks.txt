@@ -1,0 +1,81 @@
+================================================================================
+Sequence participant metadata and lifecycle
+================================================================================
+sequenceDiagram
+  participant A@{ "type": "actor" } as Ann
+  create participant B
+  destroy B
+  autonumber 10 5
+  title No colon
+  A<<->>B: hi
+  A->>B:
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_sequence
+    (sequence_stmt_participant
+      (sequence_actor)
+      (shape_data)
+      (sequence_alias))
+    (sequence_stmt_create
+      (sequence_stmt_participant
+        (sequence_actor)))
+    (sequence_stmt_destroy
+      (sequence_actor))
+    (sequence_stmt_autonumber)
+    (sequence_stmt_title
+      (title))
+    (sequence_stmt_signal
+      (sequence_actor)
+      (sequence_signal_type
+        (bidirectional_solid_arrow))
+      (sequence_actor)
+      (sequence_text))
+    (sequence_stmt_signal
+      (sequence_actor)
+      (sequence_signal_type
+        (solid_arrow))
+      (sequence_actor))))
+
+================================================================================
+Sequence critical, break, box and else text
+================================================================================
+sequenceDiagram
+  box Team
+    participant A
+  end
+  critical connect
+    A->>B: x
+  option timeout
+  end
+  break bad
+  end
+  alt ok
+  else not ok
+  end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_sequence
+    (sequence_stmt_box
+      (sequence_text)
+      (sequence_stmt_box_inner
+        (sequence_stmt_participant
+          (sequence_actor))))
+    (sequence_stmt_critical
+      (sequence_text)
+      (sequence_stmt_alt_branch
+        (sequence_stmt_signal
+          (sequence_actor)
+          (sequence_signal_type
+            (solid_arrow))
+          (sequence_actor)
+          (sequence_text)))
+      (sequence_text))
+    (sequence_stmt_break
+      (sequence_text))
+    (sequence_stmt_alt
+      (sequence_text)
+      (sequence_text))))

@@ -1,0 +1,180 @@
+================================================================================
+Flow style, class and click statements
+================================================================================
+flowchart LR
+  A:::hot --> B
+  style A fill:#f9f,stroke:#333;
+  classDef hot fill:#f96
+  class A,B hot
+  linkStyle 0 stroke:red
+  click A "https://example.com" _blank
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_lr)
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)
+          (class_style_name)))
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id))))
+    (stmt_style
+      (target_list
+        (target))
+      (style_text))
+    (stmt_class_def
+      (target_list
+        (target))
+      (style_text))
+    (stmt_class
+      (target_list
+        (target)
+        (target))
+      (class_style_name))
+    (stmt_link_style
+      (target_list
+        (target))
+      (style_text))
+    (stmt_click
+      (click_target)
+      (click_action))))
+
+================================================================================
+Flow node metadata, edge ids and double circles
+================================================================================
+flowchart LR
+  A@{ shape: rect } e1@--> B((( x )))
+  B ~~~ C(( ))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_lr)
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)
+          (shape_data)))
+      (flow_link_id)
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)
+          (flow_vertex_double_circle
+            (flow_text_literal)))))
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)))
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)
+          (flow_vertex_circle))))))
+
+================================================================================
+Flow free text in labels
+================================================================================
+flowchart LR
+  A[Привет - a/b; c] -->|step 1, "two"| B{Is it?} -- no way --> C
+  subgraph one [Title - here]
+    direction TB
+  end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_lr)
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)
+          (flow_vertex_square
+            (flow_text_literal))))
+      (flow_link_arrowtext
+        (flow_link_arrow)
+        (flow_arrow_text))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)
+          (flow_vertex_diamond
+            (flow_text_literal))))
+      (flow_link_middletext
+        (flow_link_arrow_start)
+        (flow_arrow_text)
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id))))
+    (flow_stmt_subgraph
+      (flow_vertex_id)
+      (flow_vertex_text)
+      (flow_stmt_subgraph_inner
+        (flow_stmt_direction
+          (flowchart_direction_tb))))))
+
+================================================================================
+Accessibility statements
+================================================================================
+flowchart LR
+  accTitle: A title
+  accDescr {
+    two
+    lines
+  }
+  A --> B
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_lr)
+    (acc_title
+      (acc_text))
+    (acc_description
+      (acc_text))
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)))
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id))))))
+
+================================================================================
+Blank lines after comments
+================================================================================
+flowchart LR
+  A --> B
+%% c
+
+%% d
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_flow
+    (flowchart_direction_lr)
+    (flow_stmt_vertice
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)))
+      (flow_link_simplelink
+        (flow_link_arrow))
+      (flow_node
+        (flow_vertex
+          (flow_vertex_id)))))
+  (comment)
+  (comment))
