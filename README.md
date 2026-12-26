@@ -23,7 +23,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
   one opaque `diagram_line` per line.
 - The sequence half arrows (`-|\`, `//-` and the like) and `()` central connections are not parsed.
 - Parentheses and brackets in an unquoted flowchart label are an error, as in Mermaid.
-- A `%%` comment at the end of a statement's line takes the line break with it, so the next line is an error.
+- A `%%` comment at the end of a statement's line can take the line break with it, so that the next line is an error or
+  is lost in that statement, as after a flowchart link without `;` or a state, class or ER relation.
 
 ## Develop
 
